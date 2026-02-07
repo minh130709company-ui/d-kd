@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    overflow:hidden;
+    height:100vh;
+    width:100vw;
+}
+
+/* Heart */
+.heart{
+    position:absolute;
+    width:28px;
+    height:28px;
+    background:#ff4d88;
+    transform:rotate(-45deg);
+    box-shadow:0 0 15px rgba(255,77,136,0.9);
+    animation:flicker 3s infinite ease-in-out,
+              float 6s infinite ease-in-out;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:28px;
+    height:28px;
+    background:#ff4d88;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-14px;
+    left:0;
+}
+
+.heart::after{
+    left:14px;
+    top:0;
+}
+
+@keyframes flicker{
+    0%,100%{opacity:1;}
+    50%{opacity:0.75;}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0) rotate(-45deg);}
+    50%{transform:translateY(-12px) rotate(-45deg);}
+}
+
+/* Message */
+#message{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    font-size:2.2rem;
+    letter-spacing:2px;
+    opacity:0;
+    text-shadow:0 0 25px rgba(255,255,255,0.9);
+}
+
+@keyframes glow{
+    0%,100%{text-shadow:0 0 20px rgba(255,255,255,0.7);}
+    50%{text-shadow:0 0 40px rgba(255,255,255,1);}
+}
+
+@keyframes slowPulse{
+    0%,100%{transform:translate(-50%,-50%) scale(1);}
+    50%{transform:translate(-50%,-50%) scale(1.05);}
+}
+
+.show{
+    animation:glow 3s infinite ease-in-out,
+              slowPulse 4s infinite ease-in-out;
+}
+</style>
+</head>
+
+<body>
+
+<div id="message">Minhh thương</div>
+<audio id="voice" src="voice.mp3"></audio>
+
+<script>
+let count = 0;
+let triggered = false;
+
+window.addEventListener("click", function(e){
+
+    if(triggered) return;
+
+    if(count < 40){
+        createHeart(e.clientX, e.clientY);
+        count++;
+    }
+
+    if(count === 40){
+        triggered = true;
+        gatherHearts();
+    }
+});
+
+function createHeart(x,y){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = (x - 14) + "px";
+    heart.style.top  = (y - 14) + "px";
+    document.body.appendChild(heart);
+}
+
+function gatherHearts(){
+    const hearts = document.querySelectorAll(".heart");
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+
+    hearts.forEach(h=>{
+        h.style.animation = "none";
+        h.style.transition = "all 3.5s ease";
+        h.style.left = (centerX - 14) + "px";
+        h.style.top  = (centerY - 14) + "px";
+        h.style.transform = "scale(0.2) rotate(-45deg)";
+        h.style.opacity = "0.6";
+    });
+
+    setTimeout(()=>{
+        document.getElementById("message").style.opacity = 1;
+        document.getElementById("message").classList.add("show");
+        document.getElementById("voice").play();
+    }, 3200);
+}
+</script>
+
+</body>
+</html>
