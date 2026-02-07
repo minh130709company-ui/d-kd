@@ -21,7 +21,7 @@ body{
     height:28px;
     background:#ff4d88;
     transform:rotate(-45deg);
-    box-shadow:0 0 15px rgba(255,77,136,0.9);
+    box-shadow:0 0 18px rgba(255,77,136,0.9);
     animation:flicker 3s infinite ease-in-out,
               float 6s infinite ease-in-out;
 }
@@ -89,7 +89,10 @@ body{
 <body>
 
 <div id="message">Minhh thương</div>
-<audio id="voice" src="voice.mp3"></audio>
+
+<audio id="voice" preload="auto">
+  <source src="voice.m4a" type="audio/mp4">
+</audio>
 
 <script>
 let count = 0;
@@ -133,9 +136,12 @@ function gatherHearts(){
     });
 
     setTimeout(()=>{
-        document.getElementById("message").style.opacity = 1;
-        document.getElementById("message").classList.add("show");
-        document.getElementById("voice").play();
+        const msg = document.getElementById("message");
+        msg.style.opacity = 1;
+        msg.classList.add("show");
+
+        const audio = document.getElementById("voice");
+        audio.play().catch(()=>{});
     }, 3200);
 }
 </script>
